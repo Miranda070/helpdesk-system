@@ -1,11 +1,13 @@
-import { useState, type FormEvent } from 'react';
+import { useState, type CSSProperties, type FormEvent } from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
-import { Eye, EyeOff, LifeBuoy, LoaderCircle } from 'lucide-react';
+import { BadgeCheck, Clock, Eye, EyeOff, FilePlus2, LifeBuoy, LoaderCircle } from 'lucide-react';
 import { USE_MOCK } from '../api';
 import { StatusBadge } from '../components/Badges';
 import { useAuth } from '../context/AuthContext';
 import { ThemeToggle } from '../components/ThemeToggle';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
+
+const step = (i: number) => ({ '--i': i }) as CSSProperties;
 
 export default function Login() {
   useDocumentTitle('Entrar');
@@ -114,20 +116,43 @@ export default function Login() {
       </section>
 
       <aside className="login__art" aria-hidden="true">
-        <div className="thread-preview">
-          <div className="thread-preview__head">
-            <span>#0142</span>
-            <StatusBadge status="in_progress" />
-          </div>
-          <h2>Impressora do 2º andar não imprime</h2>
-          <div className="bubble">
-            <b>Diego</b>
-            <p>Só o nosso setor está sem imprimir. Os outros andares funcionam.</p>
-          </div>
-          <div className="bubble bubble--agent">
-            <b>Bruno · Atendente</b>
-            <p>Entendi. Já estou verificando a rede da impressora e volto com uma posição em instantes.</p>
-          </div>
+        <div className="steps">
+          <h2 className="steps__title">Do problema à solução em 3 passos</h2>
+          <ol className="steps__list">
+            <li className="step" style={step(0)}>
+              <span className="step__node"><FilePlus2 size={18} /></span>
+              <div className="step__bubble">
+                <small>Passo 1</small>
+                <strong>Abra o chamado</strong>
+                <p>Conte o que aconteceu e escolha a prioridade.</p>
+                <span className="step__pill">Impressora não imprime</span>
+              </div>
+            </li>
+            <li className="step" style={step(1)}>
+              <span className="step__node step__node--live"><Clock size={18} /></span>
+              <div className="step__bubble">
+                <small>Passo 2</small>
+                <strong>Acompanhe o andamento</strong>
+                <p>Veja o status, o prazo e as respostas da equipe.</p>
+                <div className="step__row">
+                  <StatusBadge status="in_progress" />
+                  <span className="step__meter"><i style={{ width: '62%' }} /></span>
+                </div>
+              </div>
+            </li>
+            <li className="step" style={step(2)}>
+              <span className="step__node"><BadgeCheck size={18} /></span>
+              <div className="step__bubble">
+                <small>Passo 3</small>
+                <strong>Receba a solução</strong>
+                <p>Você é avisado quando estiver resolvido.</p>
+                <div className="step__row">
+                  <StatusBadge status="resolved" />
+                  <span className="step__time">em 2 h</span>
+                </div>
+              </div>
+            </li>
+          </ol>
         </div>
       </aside>
     </div>

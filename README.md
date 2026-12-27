@@ -142,12 +142,4 @@ helpdesk-system
         └── styles/           estilos globais e modo escuro
 ```
 
-## Próximos passos
 
-- Publicar a API e o banco na nuvem.
-- Testes automatizados.
-- Anexos nos chamados e notificações por e-mail.
-
-## Autora
-
-Feito por **Isabela Miranda**. [GitHub](https://github.com/Miranda070)

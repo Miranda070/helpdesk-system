@@ -23,7 +23,6 @@ Senha de todas: `123456`
 ![Lista de chamados](docs/chamados.png)
 ![Quadro de chamados](docs/quadro.png)
 ![Detalhe do chamado](docs/chamado.png)
-![Painel no modo escuro](docs/painel-escuro.png)
 
 ## Funcionalidades
 
